@@ -8,7 +8,7 @@ function InputField(props) {
         className="px-4 py-2 focus:outline-none"
         type="text"
         onChange={props.handleChange}
-      ></input>
+      />
     </label>
   );
 }
