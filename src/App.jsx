@@ -13,7 +13,11 @@ function App() {
         onChange={(event) => setNewName(event.target.value)}
         onSubmit={(event) => {
           event.preventDefault();
-          setPersons([...persons, { name: newName }]);
+          if (persons.some((person) => person.name === newName)) {
+            window.alert(`Entry "${newName}" already exists in the phonebook.`);
+          } else {
+            setPersons([...persons, { name: newName }]);
+          }
         }}
       >
         <div>
