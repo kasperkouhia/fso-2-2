@@ -1,15 +1,17 @@
-import { useState } from "react";
+import { useState, useEffect } from "react";
 import InputField from "./components/InputField";
 import Form from "./components/Form";
 import List from "./components/List";
 
 function App() {
-  const [persons, setPersons] = useState([
-    { name: "Arto Hellas", number: "040-123456", id: 1 },
-    { name: "Ada Lovelace", number: "39-44-5323523", id: 2 },
-    { name: "Dan Abramov", number: "12-43-234345", id: 3 },
-    { name: "Mary Poppendieck", number: "39-23-6423122", id: 4 },
-  ]);
+  const dbURL = "http://localhost:3001/persons";
+  const [persons, setPersons] = useState([]);
+  useEffect(() => {
+    fetch(dbURL, { method: "GET" })
+      .then((response) => response.json())
+      .then((data) => setPersons(data));
+  }, []);
+
   const [filter, setFilter] = useState("");
 
   return (
