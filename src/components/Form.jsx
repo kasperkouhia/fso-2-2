@@ -1,4 +1,5 @@
 import { useState } from "react";
+import listService from "../services/list";
 import InputField from "./InputField";
 
 function Form(props) {
@@ -13,7 +14,9 @@ function Form(props) {
         if (props.list.some((person) => person.name === newName)) {
           window.alert(`Entry "${newName}" already exists in the phonebook.`);
         } else {
-          props.listSetter([...props.list, { name: newName, number: newNum }]);
+          listService
+            .addItem({ name: newName, number: newNum })
+            .then((newItem) => props.listSetter([...props.list, newItem]));
         }
       }}
     >

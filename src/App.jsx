@@ -1,14 +1,13 @@
 import { useState, useEffect } from "react";
-import axios from "axios";
+import listService from "./services/list";
 import InputField from "./components/InputField";
 import Form from "./components/Form";
 import List from "./components/List";
 
 function App() {
-  const dbURL = "http://localhost:3001/persons";
   const [persons, setPersons] = useState([]);
   useEffect(() => {
-    axios.get(dbURL).then((response) => setPersons(response.data));
+    listService.getList().then((response) => setPersons(response));
   }, []);
 
   const [filter, setFilter] = useState("");
