@@ -1,4 +1,5 @@
 import { useState, useEffect } from "react";
+import axios from "axios";
 import InputField from "./components/InputField";
 import Form from "./components/Form";
 import List from "./components/List";
@@ -7,9 +8,7 @@ function App() {
   const dbURL = "http://localhost:3001/persons";
   const [persons, setPersons] = useState([]);
   useEffect(() => {
-    fetch(dbURL, { method: "GET" })
-      .then((response) => response.json())
-      .then((data) => setPersons(data));
+    axios.get(dbURL).then((response) => setPersons(response.data));
   }, []);
 
   const [filter, setFilter] = useState("");
