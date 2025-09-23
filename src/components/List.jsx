@@ -1,3 +1,5 @@
+import listService from "../services/list";
+
 function List(props) {
   const filteredList = props.list.filter((element) =>
     element.name.toUpperCase().startsWith(props.filter.toUpperCase()),
@@ -6,14 +8,39 @@ function List(props) {
   return (
     <>
       {props.list.length > 0 ? (
-        <ul className="ml-4 flex flex-col gap-2">
-          {filteredList.map((listItem, index) => (
+        <ul className="mx-4 grid grid-cols-[max-content] gap-2">
+          {filteredList.map((listItem) => (
             <li
-              key={listItem.id ? `fetched-${listItem.id}` : `created-${index}`}
-              className="list-inside list-[square]"
+              key={listItem.id}
+              className="flex items-center justify-between gap-4 border-1 border-black"
             >
-              {listItem.name ? listItem.name : "No name"} -{" "}
-              {listItem.number ? listItem.number : "No number"}
+              <span className="px-4 py-2">
+                {listItem.name ? listItem.name : "No name"} -{" "}
+                {listItem.number ? listItem.number : "No number"}
+              </span>
+              <button
+                className="border-l-1 px-4 py-2 hover:cursor-pointer hover:bg-black hover:text-white"
+                type="button"
+                onClick={() => {
+                  if (
+                    window.confirm(
+                      `Delete ${listItem.name ? listItem.name : "nameless number"}?`,
+                    )
+                  ) {
+                    listService
+                      .removeItem(listItem.id)
+                      .then((response) =>
+                        props.listSetter(
+                          props.list.filter(
+                            (element) => element.id !== response.id,
+                          ),
+                        ),
+                      );
+                  }
+                }}
+              >
+                Delete
+              </button>
             </li>
           ))}
         </ul>

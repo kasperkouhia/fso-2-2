@@ -5,7 +5,7 @@ function InputField(props) {
         {props.text}:
       </span>
       <input
-        className="px-4 py-2 focus:outline-none"
+        className="w-2/3 px-4 py-2 focus:outline-none"
         name={props.text.toLowerCase()}
         type="text"
         autoComplete="on"

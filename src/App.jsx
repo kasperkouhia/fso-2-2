@@ -22,7 +22,7 @@ function App() {
       <Form list={persons} listSetter={setPersons} />
       <div className="flex flex-col gap-2">
         <h2 className="text-xl font-bold">Saved numbers</h2>
-        <List list={persons} filter={filter} />
+        <List list={persons} listSetter={setPersons} filter={filter} />
       </div>
     </div>
   );
