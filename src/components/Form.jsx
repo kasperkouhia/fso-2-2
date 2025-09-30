@@ -44,25 +44,21 @@ function Form(props) {
         }
       }}
     >
-      <div className="flex flex-col gap-2">
-        <h2 className="text-xl font-bold">Add a new number</h2>
-        <InputField
-          text="Name"
-          handleChange={(event) => setNewName(event.target.value)}
-        />
-        <InputField
-          text="Number"
-          handleChange={(event) => setNewNum(event.target.value)}
-        />
-      </div>
-      <div>
-        <button
-          className="border-1 border-black px-4 py-2 hover:cursor-pointer hover:bg-black hover:text-white"
-          type="submit"
-        >
-          Add name
-        </button>
-      </div>
+      <h2 className="text-xl font-bold">Add a new number</h2>
+      <InputField
+        text="Name"
+        handleChange={(event) => setNewName(event.target.value)}
+      />
+      <InputField
+        text="Number"
+        handleChange={(event) => setNewNum(event.target.value)}
+      />
+      <button
+        className="self-start border-1 border-black px-4 py-2 hover:cursor-pointer hover:bg-black hover:text-white"
+        type="submit"
+      >
+        Add name
+      </button>
     </form>
   );
 }
