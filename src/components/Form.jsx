@@ -11,8 +11,32 @@ function Form(props) {
       className="flex flex-col gap-2"
       onSubmit={(event) => {
         event.preventDefault();
-        if (props.list.some((person) => person.name === newName)) {
-          window.alert(`Entry "${newName}" already exists in the phonebook.`);
+
+        // New entries with empty name strings always return false
+        const existingEntry = newName
+          ? props.list.find((entry) => entry.name === newName)
+          : false;
+
+        if (existingEntry) {
+          if (
+            existingEntry.number !== newNum &&
+            window.confirm(
+              `${newName} already exists in the phonebook. Replace the old number with a new one?`,
+            )
+          ) {
+            listService
+              .updateItem(existingEntry.id, {
+                ...existingEntry,
+                number: newNum,
+              })
+              .then((updatedItem) =>
+                props.listSetter(
+                  props.list.map((element) =>
+                    element.id === updatedItem.id ? updatedItem : element,
+                  ),
+                ),
+              );
+          }
         } else {
           listService
             .addItem({ name: newName, number: newNum })

@@ -10,4 +10,9 @@ const addItem = (newItem) =>
 const removeItem = (targetId) =>
   axios.delete(`${baseUrl}/${targetId}`).then((response) => response.data);
 
-export default { getList, addItem, removeItem };
+const updateItem = (targetId, updatedValue) =>
+  axios
+    .put(`${baseUrl}/${targetId}`, updatedValue)
+    .then((response) => response.data);
+
+export default { getList, addItem, removeItem, updateItem };
