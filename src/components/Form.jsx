@@ -53,7 +53,17 @@ function Form(props) {
                 props.notificationSetter,
                 `Added ${newName ? newName : "nameless entry"} to list.`,
               ),
-            );
+            )
+            .catch((error) => {
+              utils.setTimedState(
+                props.notificationSetter,
+                `Unable to create new ${newName ? "" : "nameless "}entry${newName ? ` for ${newName}` : ""}.`,
+              );
+              console.error(
+                "Could not create new entry in list.",
+                `Code: ${error.code}`,
+              );
+            });
         }
       }}
     >

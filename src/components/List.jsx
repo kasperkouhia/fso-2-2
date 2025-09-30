@@ -42,7 +42,17 @@ function List(props) {
                           props.notificationSetter,
                           `Deleted ${listItem.name ? listItem.name : "nameless entry"} from list.`,
                         ),
-                      );
+                      )
+                      .catch((error) => {
+                        utils.setTimedState(
+                          props.notificationSetter,
+                          `Could not delete ${listItem.name ? listItem.name : "nameless entry"} from list.`,
+                        );
+                        console.error(
+                          "Could not delete entry in list.",
+                          `Code: ${error.code}`,
+                        );
+                      });
                   }
                 }}
               >
