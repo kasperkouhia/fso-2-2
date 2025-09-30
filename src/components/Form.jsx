@@ -1,5 +1,6 @@
 import { useState } from "react";
 import listService from "../services/list";
+import utils from "../utils/utils";
 import InputField from "./InputField";
 
 function Form(props) {
@@ -21,7 +22,7 @@ function Form(props) {
           if (
             existingEntry.number !== newNum &&
             window.confirm(
-              `${newName} already exists in the phonebook. Replace the old number with a new one?`,
+              `An entry for ${newName} already exists in the phonebook. Replace the old number with a new one?`,
             )
           ) {
             listService
@@ -35,16 +36,28 @@ function Form(props) {
                     element.id === updatedItem.id ? updatedItem : element,
                   ),
                 ),
+              )
+              .then(
+                utils.setTimedState(
+                  props.notificationSetter,
+                  `Number for ${newName} changed.`,
+                ),
               );
           }
         } else {
           listService
             .addItem({ name: newName, number: newNum })
-            .then((newItem) => props.listSetter([...props.list, newItem]));
+            .then((newItem) => props.listSetter([...props.list, newItem]))
+            .then(
+              utils.setTimedState(
+                props.notificationSetter,
+                `Added ${newName ? newName : "nameless entry"} to list.`,
+              ),
+            );
         }
       }}
     >
-      <h2 className="text-xl font-bold">Add a new number</h2>
+      <h2 className="text-xl font-bold">Add a new entry</h2>
       <InputField
         text="Name"
         handleChange={(event) => setNewName(event.target.value)}
@@ -57,7 +70,7 @@ function Form(props) {
         className="self-start border-1 border-black px-4 py-2 hover:cursor-pointer hover:bg-black hover:text-white"
         type="submit"
       >
-        Add name
+        Add entry
       </button>
     </form>
   );

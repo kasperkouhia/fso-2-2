@@ -1,4 +1,5 @@
 import listService from "../services/list";
+import utils from "../utils/utils";
 
 function List(props) {
   const filteredList = props.list.filter((element) =>
@@ -24,7 +25,7 @@ function List(props) {
                 onClick={() => {
                   if (
                     window.confirm(
-                      `Delete ${listItem.name ? listItem.name : "nameless number"}?`,
+                      `Delete ${listItem.name ? listItem.name : "nameless entry"}?`,
                     )
                   ) {
                     listService
@@ -34,6 +35,12 @@ function List(props) {
                           props.list.filter(
                             (element) => element.id !== response.id,
                           ),
+                        ),
+                      )
+                      .then(
+                        utils.setTimedState(
+                          props.notificationSetter,
+                          `Deleted ${listItem.name ? listItem.name : "nameless entry"} from list.`,
                         ),
                       );
                   }
